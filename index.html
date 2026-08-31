@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>Astronaut — Expérience WebAR</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aframe-extras@7.5.4/dist/aframe-extras.min.js"></script>
+</head>
+
+<body>
+    <div id="start-screen">
+        <div class="start-card">
+            <p class="label">
+                Expérience WebAR
+            </p>
+            <h1>Astronaut</h1>
+            <p class="description">
+                Imprimez l’image cible ou affichez-la sur un autre écran,
+                puis pointez votre caméra vers celle-ci.
+            </p>
+            <img
+                class="target-image"
+                src="Astronaut.jpg"
+                alt="Image cible Astronaut"
+            >
+            <a
+                class="download-link"
+                href="Astronaut.jpg"
+                download="Astronaut.jpg"
+            >
+                Télécharger l’image cible
+            </a>
+            <button id="start-button">
+                Ouvrir la caméra
+            </button>
+            <p class="privacy">
+                La vidéo est traitée uniquement sur votre appareil.
+            </p>
+        </div>
+    </div>
+    <a-scene
+        mindar-image="imageTargetSrc: astronaut.mind; autoStart: false;"
+        color-space="sRGB"
+        renderer="colorManagement: true; physicallyCorrectLights: true;"
+        vr-mode-ui="enabled: false"
+        device-orientation-permission-ui="enabled: false"
+    >
+        <a-assets>
+            <a-asset-item
+                id="characterModel"
+                src="Character.glb"
+            ></a-asset-item>
+        </a-assets>
+
+        <a-camera
+            position="0 0 0"
+            look-controls="enabled: false"
+        ></a-camera>
+
+        <a-entity
+            id="image-target"
+            mindar-image-target="targetIndex: 0"
+        >
+
+            <a-gltf-model
+                id="character"
+                src="#characterModel"
+                position="0 -0.32 0.02"
+                rotation="90 0 0"
+                scale="4 4 4"
+                animation-mixer="clip: Idle; loop: repeat;"
+            ></a-gltf-model>
+
+        </a-entity>
+    </a-scene>
+
+    <div id="tracking-message">
+        Pointez la caméra vers l’image Astronaut
+    </div>
+
+    <div id="animation-controls">
+        <button id="idle-button" class="active">
+            Repos
+        </button>
+
+        <button id="walk-button">
+            Marche
+        </button>
+
+        <button id="jump-button">
+            Saut
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
